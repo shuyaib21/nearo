@@ -1,0 +1,33 @@
+/* The app's small windows: the call card and the ring alert. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+body { font: 14px/1.4 "Ubuntu Sans", Ubuntu, system-ui, sans-serif; color: #f4f4f6; user-select: none; cursor: default; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+button:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 2px; }
+.card, .pill { margin: 8px; background: #25262cf5; border: 1px solid #ffffff1f; box-shadow: 0 3px 8px #0006; }
+.card { height: calc(100% - 16px); border-radius: 26px; padding: 22px 18px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.face { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(#7d8594, #596070); display: grid; place-items: center; font-size: 26px; font-weight: 600; object-fit: cover; position: relative; flex: none; }
+.card h1 { font-size: 18px; margin: 12px 0 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.muted { color: #b4b6c0; font-size: 13px; }
+.card .actions { margin-top: auto; display: flex; gap: 34px; }
+.round { background: none; display: grid; justify-items: center; gap: 5px; font-size: 12px; }
+.round i { width: 46px; height: 46px; border-radius: 50%; background: #ffffff1c; display: grid; place-items: center; }
+.round:hover i { background: #ffffff30; }
+.round:disabled { opacity: .5; cursor: default; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #52d08a; animation: pulse 1.4s ease-out infinite; }
+@keyframes pulse { to { transform: scale(1.35); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pulse::after { animation: none; } }
+.still .pulse::after { animation: none; }
+.pill { height: calc(100% - 16px); border-radius: 30px; padding: 0 10px; display: flex; align-items: center; gap: 10px; }
+.pill .face { width: 34px; height: 34px; font-size: 13px; }
+.pill b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill div:nth-child(2) { flex: 1; min-width: 0; line-height: 1.25; }
+.pill time { color: #52d08a; font-size: 12px; font-variant-numeric: tabular-nums; }
+.pill button { background: none; width: 28px; height: 28px; border-radius: 50%; padding: 5px; }
+.pill button:hover { background: #ffffff24; }
+.ring { height: 100%; background: #25262c; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+.ring svg { width: 46px; height: 46px; color: #6ea8ff; }
+.ring h1 { font-size: 21px; margin: 14px 0 2px; }
+.ring button { margin-top: 20px; min-width: 150px; padding: 10px 22px; border-radius: 9px; background: #1d6ff2; color: #fff; font-weight: 600; }
+.ring button:hover { background: #3480f5; }

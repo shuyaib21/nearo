@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Nearo
+GenericName=Phone Companion
+Comment=Messages, files, notifications and more from your Android phone
+Exec=nearo
+Icon=nearo
+Terminal=false
+Categories=Network;FileTransfer;RemoteAccess;
+Keywords=android;phone;kdeconnect;sms;transfer;clipboard;notifications;
+StartupNotify=true
+StartupWMClass=nearo
+SingleMainWindow=true
+X-GNOME-UsesNotifications=true
+Actions=quit;
+
+[Desktop Action quit]
+Name=Quit Nearo
+Exec=nearo --quit

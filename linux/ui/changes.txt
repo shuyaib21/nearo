@@ -1,0 +1,175 @@
+Text replaced in Nearo/Web/NearoWeb.js when it's built into the Linux app.
+linux/build.rs applies these and stops the build when one no longer matches,
+so a change to the shared interface can't silently lose its Linux wording.
+
+<<<<
+  history.replaceState(null, "", location.pathname);
+====
+  history.replaceState(null, "", location.pathname + location.search);
+>>>>
+<<<<
+  document.body.classList.toggle("light", light);
+====
+  document.body.classList.toggle("light", light);
+  document.body.classList.toggle("reduce-motion", Boolean(snapshot.reduceMotion));
+>>>>
+<<<<
+  )}<b>Choose files to send</b><p>Browse this Mac and send directly to ${esc(d.name)}</p></button>`;
+====
+  )}<b>${isDesktop ? "Drop files here or choose them" : "Choose files to send"}</b><p>Browse this computer and send directly to ${esc(d.name)}</p></button>`;
+>>>>
+<<<<
+    ["Phone Drive", "drive", info.drive === "Mounted" ? "finder" : "files"],
+====
+    ...(isDesktop ? [["Remote Input", "monitor", "remoteInput"]] : []),
+    ["Phone Drive", "drive", info.drive === "Mounted" ? "finder" : "files"],
+>>>>
+<<<<
+call history sharing for this Mac in
+====
+call history sharing for this computer in
+>>>>
+<<<<
+button("Show in Finder", "folder", "finder", "", "primary")
+====
+button("Show in Files", "folder", "finder", "", "primary")
+>>>>
+<<<<
+      "Run commands on your Mac from " + d.name + ".",
+====
+      "Run commands on this computer from " + d.name + ".",
+>>>>
+<<<<
+      "On This Mac",
+====
+      "On This Computer",
+>>>>
+<<<<
+Only add commands you trust.</p><div class="mt">' +
+    group("Shortcuts", toggle("Show my Mac shortcuts on the phone", "shortcuts", info.shortcuts)) +
+    "</div>"
+====
+Only add commands you trust.</p>'
+>>>>
+<<<<
+                pref("Paired", esc(date(p.paired))) +
+====
+                folderPref(p) +
+                pref("Paired", esc(date(p.paired))) +
+>>>>
+<<<<
+        group("Phone drives", toggle("Mount phones as drives", "mount", s.mount)) +
+        s.paired
+          .map((p) =>
+            group(
+              p.name,
+              selectPref("Access files using", "method", p.method, ["sftp", "adb"], p.id) +
+                (p.method === "adb"
+                  ? pref("Wireless debugging address", button(p.adb || "Set address", null, "adb", p.id))
+                  : "") +
+                (p.driveError ? empty(p.driveError) : "")
+            )
+          )
+          .join("");
+====
+        group("Phone drives", toggle("Mount phones as drives", "mount", s.mount)) +
+        '<p class="help-text">While a phone is connected, its storage appears in the Files app under Home, Nearo.</p>' +
+        s.paired
+          .filter((p) => p.driveError)
+          .map((p) => group(p.name, empty(p.driveError)))
+          .join("");
+>>>>
+<<<<
+              s.notifications ? "Open settings…" : "Allow…",
+====
+              "Open settings…",
+>>>>
+<<<<
+            pref(
+              "Accessibility",
+              s.accessibility
+                ? "Allowed"
+                : button("Allow…", "settings", "permission", "accessibilityPermission")
+            )
+====
+            inputPref(s)
+>>>>
+<<<<
+          toggle("Check for updates automatically", "autoUpdate", s.autoUpdate) +
+          pref("Software update", button("Check now", "refresh", "permission", "checkUpdate"))
+====
+          pref("Updates", "Install a newer .deb package")
+>>>>
+<<<<
+          "This Mac",
+          pref("Name", button(s.mac, "edit", "renameMac")) +
+====
+          "This Computer",
+          pref("Name", button(s.mac, "edit", "renameMac")) +
+>>>>
+<<<<
+              ["Lock this Mac when your phone leaves", "awayLock"],
+====
+              ["Lock the screen when your phone leaves", "awayLock"],
+>>>>
+<<<<
+        group(
+          "Web access",
+          pref("Domain", esc(s.webDomain)) +
+            pref("Loopback IP", esc(s.webIP)) +
+            pref("Available on this Mac", button("Turn off web access", null, "stopWeb"))
+        ) +
+====
+        webAccessGroup(s) +
+>>>>
+<<<<
+            pref("Tailscale status", esc(s.tailscaleStatus)) +
+            toggle("Enable Bluetooth", "bluetooth", s.bluetooth) +
+            pref("Bluetooth status", esc(s.bluetoothStatus))
+====
+            pref("Tailscale status", esc(s.tailscaleStatus))
+>>>>
+<<<<
+head("Settings", "Nearo on this Mac")
+====
+head("Settings", "Nearo on this computer")
+>>>>
+<<<<
+    clock.textContent = info.phoneTime || "";
+====
+    clock.textContent = info.phoneTime ? localClock() : "";
+>>>>
+<<<<
+    disconnected("Choose “Open Nearo on Web” in the Nearo menu bar to connect this browser.");
+====
+    disconnected("Choose “Open Nearo on Web” in Nearo’s tray menu to connect this browser.");
+>>>>
+<<<<
+        ? "This link has expired. Choose “Open Nearo on Web” in the Nearo menu bar to reconnect."
+====
+        ? "This link has expired. Choose “Open Nearo on Web” in Nearo’s tray menu to reconnect."
+>>>>
+<<<<
+  const device = d.id;
+  const setting = (key, value, extra = {}) => run("setting", { id: key, value, ...extra });
+====
+  if (await linuxAction(name, id)) return;
+  const device = d.id;
+  const setting = (key, value, extra = {}) => run("setting", { id: key, value, ...extra });
+>>>>
+<<<<
+      dialog("Name this Mac", field(
+====
+      dialog("Name this computer", field(
+>>>>
+<<<<
+        "<p>You can enable it again in Nearo Settings on this Mac.</p>",
+====
+        "<p>You can enable it again in Nearo Settings on this computer.</p>",
+>>>>
+<<<<
+  setTimeout(poll, 3500);
+====
+  // The app's window is told about changes; a browser has to ask.
+  setTimeout(poll, isDesktop ? 20000 : 3500);
+>>>>

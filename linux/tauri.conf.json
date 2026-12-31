@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Nearo",
+  "identifier": "io.github.shuyaib21.nearo",
+  "build": { "frontendDist": "./stub" },
+  "app": {
+    "windows": [],
+    "security": { "csp": null, "capabilities": [] }
+  },
+  "bundle": { "active": false }
+}

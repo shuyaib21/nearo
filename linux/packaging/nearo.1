@@ -1,0 +1,46 @@
+.TH NEARO 1 "December 2026" "Nearo" "User Commands"
+.SH NAME
+nearo \- connect your Android phone to this computer
+.SH SYNOPSIS
+.B nearo
+.RB [ \-\-hidden ]
+.br
+.B nearo \-\-send
+.RB [ \-\-device
+.IR ID ]
+.IR FILE ...
+.br
+.B nearo widget\-status \-\-json
+.br
+.B nearo \-\-quit
+.SH DESCRIPTION
+Nearo shows your phone's notifications, messages, calls, photos and files on
+this computer, and shares files and the clipboard both ways. It works with the
+free KDE Connect app for Android, directly over your own network.
+.SH OPTIONS
+.TP
+.B \-\-hidden
+Start in the tray without opening a window.
+.TP
+.BI \-\-send " FILE..."
+Send files to the connected phone.
+.TP
+.BI \-\-device " ID"
+Send to this device instead of the selected one. IDs are listed by
+.BR widget\-status .
+.TP
+.B widget\-status \-\-json
+Print the paired devices, whether they are connected, and their battery.
+.TP
+.B \-\-quit
+Quit the running app.
+.SH FILES
+.TP
+.I ~/.config/nearo/settings.json
+Settings.
+.TP
+.I ~/.local/share/nearo
+This computer's identity, the paired devices, contacts and call history.
+.TP
+.I ~/.cache/nearo
+Photo thumbnails and other files that can be rebuilt.
